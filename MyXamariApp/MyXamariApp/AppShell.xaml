@@ -11,12 +11,10 @@
        Shell.TabBarTitleColor="{StaticResource Primary}"
        Shell.TabBarUnselectedColor="#9E9E9E">
 
-    <!-- Navegación principal: una pestaña por cada parte de la app -->
+    <!-- Navegación principal con pestañas. La primera (Inicio) es la que se abre al entrar. -->
     <TabBar>
         <ShellContent Title="Inicio" Route="inicio" ContentTemplate="{DataTemplate views:HomePage}" />
-        <ShellContent Title="Ciudades" Route="ciudades" ContentTemplate="{DataTemplate views:CitiesPage}" />
-        <ShellContent Title="Clima" Route="clima" ContentTemplate="{DataTemplate views:WeatherPage}" />
-        <ShellContent Title="Multimedia" Route="multimedia" ContentTemplate="{DataTemplate views:MediaPage}" />
+        <ShellContent Title="Acerca de" Route="acerca" ContentTemplate="{DataTemplate views:AboutPage}" />
     </TabBar>
 
 </Shell>

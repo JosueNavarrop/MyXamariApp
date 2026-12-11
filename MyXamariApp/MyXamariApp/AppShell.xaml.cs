@@ -1,4 +1,3 @@
-using MyXamariApp.Views;
 using Xamarin.Forms;
 
 namespace MyXamariApp
@@ -8,9 +7,6 @@ namespace MyXamariApp
         public AppShell()
         {
             InitializeComponent();
-
-            // Páginas que se abren encima de una pestaña (no tienen pestaña propia)
-            Routing.RegisterRoute(nameof(CityEditPage), typeof(CityEditPage));
         }
     }
 }

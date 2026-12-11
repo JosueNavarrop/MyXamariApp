@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyXamariApp.ViewModels"
+             x:Class="MyXamariApp.Views.AboutPage"
+             x:DataType="vm:AboutViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <StackLayout Padding="16" Spacing="0">
+
+            <Frame Style="{StaticResource Card}">
+                <StackLayout Spacing="4" HorizontalOptions="Center">
+                    <Label Text="☀️" FontSize="56" HorizontalOptions="Center" />
+                    <Label Text="{Binding AppName}" FontSize="24" FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" HorizontalOptions="Center" />
+                    <Label Text="{Binding Version}" Style="{StaticResource BodyLabel}" HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource Card}">
+                <StackLayout Spacing="4">
+                    <Label Text="Proyecto" Style="{StaticResource TitleLabel}" />
+                    <Label Text="Aplicación móvil desarrollada para la clase de desarrollo de aplicaciones móviles."
+                           Style="{StaticResource BodyLabel}" />
+                </StackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource Card}">
+                <StackLayout Spacing="4">
+                    <Label Text="Tecnologías" Style="{StaticResource TitleLabel}" />
+                    <Label Text="• Xamarin.Forms 5" Style="{StaticResource BodyLabel}" />
+                    <Label Text="• C# y XAML" Style="{StaticResource BodyLabel}" />
+                    <Label Text="• Patrón MVVM" Style="{StaticResource BodyLabel}" />
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

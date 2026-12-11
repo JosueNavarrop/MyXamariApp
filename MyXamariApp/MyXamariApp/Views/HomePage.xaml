@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyXamariApp.ViewModels"
              x:Class="MyXamariApp.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
              Title="{Binding Title}">
 
     <ScrollView>
@@ -11,53 +13,19 @@
             <Frame BackgroundColor="{StaticResource Primary}" CornerRadius="16" Padding="20" HasShadow="False" Margin="0,0,0,16">
                 <StackLayout Spacing="6">
                     <Label Text="☀️ Mi Clima" FontSize="28" FontAttributes="Bold" TextColor="White" />
-                    <Label Text="Guarda tus ciudades favoritas, consulta el clima en tiempo real y aprende sobre el clima con videos."
-                           FontSize="15" TextColor="White" />
+                    <Label Text="Bienvenido a la aplicación." FontSize="15" TextColor="White" />
                 </StackLayout>
             </Frame>
 
-            <Label Text="¿Qué quieres hacer?" Style="{StaticResource SectionLabel}" />
-
-            <!-- Tarjeta: Ciudades -->
+            <!-- Formulario de ejemplo -->
             <Frame Style="{StaticResource Card}">
-                <Frame.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="//ciudades" />
-                </Frame.GestureRecognizers>
-                <Grid ColumnDefinitions="48,*" ColumnSpacing="12">
-                    <Label Text="🏙️" FontSize="32" VerticalOptions="Center" />
-                    <StackLayout Grid.Column="1" Spacing="2">
-                        <Label Text="Mis ciudades" Style="{StaticResource TitleLabel}" />
-                        <Label Text="Agrega, edita y borra las ciudades que te interesan." Style="{StaticResource BodyLabel}" />
-                    </StackLayout>
-                </Grid>
-            </Frame>
-
-            <!-- Tarjeta: Clima -->
-            <Frame Style="{StaticResource Card}">
-                <Frame.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="//clima" />
-                </Frame.GestureRecognizers>
-                <Grid ColumnDefinitions="48,*" ColumnSpacing="12">
-                    <Label Text="🌤️" FontSize="32" VerticalOptions="Center" />
-                    <StackLayout Grid.Column="1" Spacing="2">
-                        <Label Text="Clima actual" Style="{StaticResource TitleLabel}" />
-                        <Label Text="Consulta la temperatura, humedad y viento de tus ciudades." Style="{StaticResource BodyLabel}" />
-                    </StackLayout>
-                </Grid>
-            </Frame>
-
-            <!-- Tarjeta: Multimedia -->
-            <Frame Style="{StaticResource Card}">
-                <Frame.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="//multimedia" />
-                </Frame.GestureRecognizers>
-                <Grid ColumnDefinitions="48,*" ColumnSpacing="12">
-                    <Label Text="🎬" FontSize="32" VerticalOptions="Center" />
-                    <StackLayout Grid.Column="1" Spacing="2">
-                        <Label Text="Multimedia" Style="{StaticResource TitleLabel}" />
-                        <Label Text="Mira un video sobre el clima y el tiempo." Style="{StaticResource BodyLabel}" />
-                    </StackLayout>
-                </Grid>
+                <StackLayout Spacing="8">
+                    <Label Text="¿Cómo te llamas?" Style="{StaticResource TitleLabel}" />
+                    <Entry Text="{Binding Name}" Placeholder="Escribe tu nombre" ReturnCommand="{Binding GreetCommand}" />
+                    <Button Text="Saludar" Command="{Binding GreetCommand}" Style="{StaticResource PrimaryButton}" />
+                    <Label Text="{Binding Greeting}" FontSize="16" TextColor="{StaticResource PrimaryDark}"
+                           HorizontalTextAlignment="Center" Margin="0,8,0,0" />
+                </StackLayout>
             </Frame>
 
         </StackLayout>
