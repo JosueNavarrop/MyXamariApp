@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:MyXamariApp.Views"
+       x:Class="MyXamariApp.AppShell"
+       Shell.BackgroundColor="{StaticResource Primary}"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       Shell.TabBarBackgroundColor="White"
+       Shell.TabBarForegroundColor="{StaticResource Primary}"
+       Shell.TabBarTitleColor="{StaticResource Primary}"
+       Shell.TabBarUnselectedColor="#9E9E9E">
+
+    <!-- Navegación principal: una pestaña por cada parte de la app -->
+    <TabBar>
+        <ShellContent Title="Inicio" Route="inicio" ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Ciudades" Route="ciudades" ContentTemplate="{DataTemplate views:CitiesPage}" />
+        <ShellContent Title="Clima" Route="clima" ContentTemplate="{DataTemplate views:WeatherPage}" />
+        <ShellContent Title="Multimedia" Route="multimedia" ContentTemplate="{DataTemplate views:MediaPage}" />
+    </TabBar>
+
+</Shell>

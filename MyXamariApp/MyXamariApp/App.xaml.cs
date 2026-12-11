@@ -1,6 +1,5 @@
-﻿using System;
+﻿using MyXamariApp.Services;
 using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
 
 namespace MyXamariApp
 {
@@ -10,7 +9,10 @@ namespace MyXamariApp
         {
             InitializeComponent();
 
-            MainPage = new MainPage();
+            // Repositorio de ciudades. En el Feature 2 se cambia por la versión con SQLite.
+            DependencyService.RegisterSingleton<ICityRepository>(new InMemoryCityRepository());
+
+            MainPage = new AppShell();
         }
 
         protected override void OnStart()
