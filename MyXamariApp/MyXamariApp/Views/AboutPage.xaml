@@ -34,6 +34,7 @@
                     <Label Text="• Patrón MVVM" Style="{StaticResource BodyLabel}" />
                     <Label Text="• SQLite (sqlite-net-pcl)" Style="{StaticResource BodyLabel}" />
                     <Label Text="• API REST de Open-Meteo (HttpClient + Newtonsoft.Json)" Style="{StaticResource BodyLabel}" />
+                    <Label Text="• Xamarin Community Toolkit (MediaElement)" Style="{StaticResource BodyLabel}" />
                 </StackLayout>
             </Frame>
 

@@ -55,9 +55,12 @@
     <Reference Include="System.Numerics.Vectors" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Xamarin.Forms" Version="5.0.0.2196" />
+    <PackageReference Include="Xamarin.Forms" Version="5.0.0.2662" />
     <PackageReference Include="Xamarin.Essentials" Version="1.7.0" />
     <PackageReference Include="sqlite-net-pcl" Version="1.8.116" />
+    <PackageReference Include="Xamarin.CommunityToolkit" Version="2.0.6" />
+    <!-- Versión mínima que pide Xamarin.Forms 5.0.0.2662 (evita la advertencia NU1605) -->
+    <PackageReference Include="Xamarin.AndroidX.RecyclerView" Version="1.2.1.5" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="MainActivity.cs" />

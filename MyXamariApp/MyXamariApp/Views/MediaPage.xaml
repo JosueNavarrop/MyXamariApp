@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+             xmlns:vm="clr-namespace:MyXamariApp.ViewModels"
+             x:Class="MyXamariApp.Views.MediaPage"
+             x:DataType="vm:MediaViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <StackLayout Padding="16" Spacing="0">
+
+            <Label Text="{Binding VideoTitle}" Style="{StaticResource SectionLabel}" />
+
+            <!-- Reproductor de video (Xamarin Community Toolkit) -->
+            <Frame Padding="0" CornerRadius="12" HasShadow="True" IsClippedToBounds="True"
+                   BackgroundColor="Black" Margin="0,0,0,12">
+                <xct:MediaElement x:Name="Player"
+                                  Source="{Binding VideoSource}"
+                                  AutoPlay="False"
+                                  IsLooping="True"
+                                  ShowsPlaybackControls="True"
+                                  Aspect="AspectFit"
+                                  HeightRequest="220"
+                                  BackgroundColor="Black" />
+            </Frame>
+
+            <!-- Controles propios -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,0,0,12">
+                <Button Text="▶ Reproducir" Clicked="OnPlayClicked" Style="{StaticResource PrimaryButton}" />
+                <Button Grid.Column="1" Text="⏸ Pausar" Clicked="OnPauseClicked" Style="{StaticResource SecondaryButton}" />
+                <Button Grid.Column="2" Text="⏹ Detener" Clicked="OnStopClicked" Style="{StaticResource SecondaryButton}" />
+            </Grid>
+
+            <Frame Style="{StaticResource Card}">
+                <StackLayout Spacing="6">
+                    <Label Text="Sobre este video" Style="{StaticResource TitleLabel}" />
+                    <Label Text="{Binding VideoDescription}" Style="{StaticResource BodyLabel}" />
+                    <Label Text="{Binding VideoCredits}" Style="{StaticResource HintLabel}" />
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

@@ -12,9 +12,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Xamarin.Forms" Version="5.0.0.2196" />
+    <PackageReference Include="Xamarin.Forms" Version="5.0.0.2662" />
     <PackageReference Include="Xamarin.Essentials" Version="1.7.0" />
     <PackageReference Include="sqlite-net-pcl" Version="1.8.116" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Xamarin.CommunityToolkit" Version="2.0.6" />
+  </ItemGroup>
+
+  <!-- Video incluido dentro de la app (dominio público, Wikimedia Commons) -->
+  <ItemGroup>
+    <None Remove="Resources\Video\nubes.webm" />
+    <EmbeddedResource Include="Resources\Video\nubes.webm" />
   </ItemGroup>
 </Project>
