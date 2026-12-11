@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37930.15 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyXamariApp.Android", "MyXamariApp\MyXamariApp.Android\MyXamariApp.Android.csproj", "{33583D01-EC22-405F-806A-325BB147D6E4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyXamariApp", "MyXamariApp\MyXamariApp\MyXamariApp.csproj", "{AAB86F96-E7AD-4AFF-886C-407984BC7CC0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{33583D01-EC22-405F-806A-325BB147D6E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33583D01-EC22-405F-806A-325BB147D6E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33583D01-EC22-405F-806A-325BB147D6E4}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{33583D01-EC22-405F-806A-325BB147D6E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33583D01-EC22-405F-806A-325BB147D6E4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33583D01-EC22-405F-806A-325BB147D6E4}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{AAB86F96-E7AD-4AFF-886C-407984BC7CC0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AAB86F96-E7AD-4AFF-886C-407984BC7CC0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AAB86F96-E7AD-4AFF-886C-407984BC7CC0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AAB86F96-E7AD-4AFF-886C-407984BC7CC0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C7EBC6A0-AD88-4037-8243-19B34E021889}
+	EndGlobalSection
+EndGlobal
