@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MyXamariApp.Models"
+             xmlns:vm="clr-namespace:MyXamariApp.ViewModels"
+             x:Class="MyXamariApp.Views.WeatherPage"
+             x:DataType="vm:WeatherViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <StackLayout Padding="16" Spacing="0">
+
+            <!-- Selección de ciudad (las ciudades vienen de la tabla SQLite) -->
+            <Frame Style="{StaticResource Card}">
+                <StackLayout Spacing="8">
+                    <Label Text="Elige una de tus ciudades" Style="{StaticResource TitleLabel}" />
+                    <Picker Title="Ciudad"
+                            ItemsSource="{Binding Cities}"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding SelectedCity}" />
+                    <Button Text="Consultar clima" Command="{Binding ConsultCommand}" Style="{StaticResource PrimaryButton}" />
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                                       Color="{StaticResource Primary}" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Clima actual -->
+            <Frame BackgroundColor="{StaticResource Primary}" CornerRadius="16" Padding="20" HasShadow="True"
+                   Margin="0,0,0,12" IsVisible="{Binding HasResult}">
+                <StackLayout Spacing="4">
+                    <Label Text="{Binding Location}" FontSize="16" TextColor="White" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Text="{Binding Icon}" FontSize="56" VerticalOptions="Center" />
+                        <StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                            <Label Text="{Binding Temperature}" FontSize="48" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="{Binding Description}" FontSize="18" TextColor="White" />
+                        </StackLayout>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="White" Opacity="0.4" Margin="0,12" />
+
+                    <Grid ColumnDefinitions="*,*,*">
+                        <StackLayout>
+                            <Label Text="🌡️ Sensación" TextColor="White" FontSize="12" />
+                            <Label Text="{Binding FeelsLike}" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="1">
+                            <Label Text="💧 Humedad" TextColor="White" FontSize="12" />
+                            <Label Text="{Binding Humidity}" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="2">
+                            <Label Text="🌬️ Viento" TextColor="White" FontSize="12" />
+                            <Label Text="{Binding Wind}" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Pronóstico de los próximos días -->
+            <Frame Style="{StaticResource Card}" IsVisible="{Binding HasResult}">
+                <StackLayout Spacing="0">
+                    <Label Text="Próximos días" Style="{StaticResource TitleLabel}" Margin="0,0,0,8" />
+                    <StackLayout BindableLayout.ItemsSource="{Binding Forecast}" Spacing="0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:DailyForecast">
+                                <Grid ColumnDefinitions="90,36,*,Auto" Padding="0,8">
+                                    <Label Text="{Binding Day}" Style="{StaticResource FieldLabel}" Margin="0" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding Icon}" FontSize="20" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding Description}" Style="{StaticResource BodyLabel}" VerticalOptions="Center" />
+                                    <Label Grid.Column="3" Text="{Binding Temperatures}" Style="{StaticResource FieldLabel}" Margin="0" VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <Label Text="Datos del clima: Open-Meteo.com (API REST gratuita)"
+                   Style="{StaticResource HintLabel}" HorizontalTextAlignment="Center"
+                   IsVisible="{Binding HasResult}" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

@@ -33,6 +33,7 @@
                     <Label Text="• C# y XAML" Style="{StaticResource BodyLabel}" />
                     <Label Text="• Patrón MVVM" Style="{StaticResource BodyLabel}" />
                     <Label Text="• SQLite (sqlite-net-pcl)" Style="{StaticResource BodyLabel}" />
+                    <Label Text="• API REST de Open-Meteo (HttpClient + Newtonsoft.Json)" Style="{StaticResource BodyLabel}" />
                 </StackLayout>
             </Frame>
 

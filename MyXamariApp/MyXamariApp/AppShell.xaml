@@ -15,6 +15,7 @@
     <TabBar>
         <ShellContent Title="Inicio" Route="inicio" ContentTemplate="{DataTemplate views:HomePage}" />
         <ShellContent Title="Ciudades" Route="ciudades" ContentTemplate="{DataTemplate views:CitiesPage}" />
+        <ShellContent Title="Clima" Route="clima" ContentTemplate="{DataTemplate views:WeatherPage}" />
         <ShellContent Title="Acerca de" Route="acerca" ContentTemplate="{DataTemplate views:AboutPage}" />
     </TabBar>
 
