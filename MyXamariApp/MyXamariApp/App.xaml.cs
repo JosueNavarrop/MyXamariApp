@@ -1,4 +1,5 @@
-﻿using Xamarin.Forms;
+﻿using MyXamariApp.Services;
+using Xamarin.Forms;
 
 namespace MyXamariApp
 {
@@ -7,6 +8,9 @@ namespace MyXamariApp
         public App()
         {
             InitializeComponent();
+
+            // Una sola instancia de la base de datos para toda la app
+            DependencyService.RegisterSingleton(new CityDatabase());
 
             MainPage = new AppShell();
         }

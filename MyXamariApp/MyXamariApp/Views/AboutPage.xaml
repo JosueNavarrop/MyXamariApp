@@ -32,6 +32,7 @@
                     <Label Text="• Xamarin.Forms 5" Style="{StaticResource BodyLabel}" />
                     <Label Text="• C# y XAML" Style="{StaticResource BodyLabel}" />
                     <Label Text="• Patrón MVVM" Style="{StaticResource BodyLabel}" />
+                    <Label Text="• SQLite (sqlite-net-pcl)" Style="{StaticResource BodyLabel}" />
                 </StackLayout>
             </Frame>
 

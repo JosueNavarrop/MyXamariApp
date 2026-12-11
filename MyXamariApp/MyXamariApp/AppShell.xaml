@@ -14,6 +14,7 @@
     <!-- Navegación principal con pestañas. La primera (Inicio) es la que se abre al entrar. -->
     <TabBar>
         <ShellContent Title="Inicio" Route="inicio" ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Ciudades" Route="ciudades" ContentTemplate="{DataTemplate views:CitiesPage}" />
         <ShellContent Title="Acerca de" Route="acerca" ContentTemplate="{DataTemplate views:AboutPage}" />
     </TabBar>
 
