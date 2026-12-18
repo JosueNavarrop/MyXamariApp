@@ -8,6 +8,7 @@ using MyXamariApp.Models;
 using MyXamariApp.Services;
 using MyXamariApp.Views;
 using Newtonsoft.Json;
+using Xamarin.Essentials;
 using Xamarin.Forms;
 
 namespace MyXamariApp.ViewModels
@@ -101,6 +102,13 @@ namespace MyXamariApp.ViewModels
             IsBusy = true;
             try
             {
+                // Sin conexión no tiene caso llamar a la API: se usa directamente SQLite
+                if (Connectivity.NetworkAccess != NetworkAccess.Internet)
+                {
+                    await ShowOfflineAsync(city);
+                    return;
+                }
+
                 // 1) Buscar las coordenadas de la ciudad
                 var place = await weatherService.FindCityAsync(city.Name, city.Country);
                 if (place == null)
@@ -120,19 +128,48 @@ namespace MyXamariApp.ViewModels
 
                 ShowQuery(query, offline: false);
             }
-            catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException)
+            catch (Exception ex) when (IsNetworkError(ex))
             {
-                // Sin Internet: se muestra la última consulta guardada en SQLite, si existe
-                var lastQuery = await database.GetLastQueryAsync(city.Id);
-                if (lastQuery != null)
-                    ShowQuery(lastQuery, offline: true);
-                else
-                    await ShowConnectionErrorAsync();
+                // Se perdió la conexión durante la consulta
+                await ShowOfflineAsync(city);
+            }
+            catch (Exception ex)
+            {
+                // Cualquier otro error se muestra en un mensaje en lugar de cerrar la app
+                await Shell.Current.DisplayAlert("Error", $"No se pudo consultar el clima: {ex.Message}", "OK");
             }
             finally
             {
                 IsBusy = false;
             }
+        }
+
+        // Sin Internet: se muestra la última consulta guardada en SQLite, si existe
+        private async Task ShowOfflineAsync(City city)
+        {
+            var lastQuery = await database.GetLastQueryAsync(city.Id);
+            if (lastQuery != null)
+                ShowQuery(lastQuery, offline: true);
+            else
+                await ShowConnectionErrorAsync();
+        }
+
+        // En Android los errores de red pueden llegar como excepciones de Java
+        // (por ejemplo java.net.UnknownHostException), no solo como HttpRequestException
+        private static bool IsNetworkError(Exception ex)
+        {
+            for (var e = ex; e != null; e = e.InnerException)
+            {
+                if (e is HttpRequestException || e is TaskCanceledException ||
+                    e is System.Net.WebException || e is System.IO.IOException)
+                    return true;
+
+                var name = e.GetType().Name;
+                if (name.Contains("UnknownHost") || name.Contains("Socket") ||
+                    name.Contains("Connect") || name.Contains("IOException"))
+                    return true;
+            }
+            return false;
         }
 
         // Convierte la respuesta de la API en una fila de la tabla Consultas
