@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MyXamariApp.Models"
+             xmlns:vm="clr-namespace:MyXamariApp.ViewModels"
+             x:Class="MyXamariApp.Views.HistoryPage"
+             x:DataType="vm:HistoryViewModel"
+             Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Borrar" Command="{Binding ClearCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <StackLayout Padding="16,12,16,0" Spacing="8">
+
+            <!-- Filtro por ciudad -->
+            <Picker Title="Filtrar por ciudad"
+                    ItemsSource="{Binding Filters}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedFilter}" />
+
+            <!-- Estadísticas (COUNT, AVG, MAX, MIN) -->
+            <Frame BackgroundColor="{StaticResource Primary}" CornerRadius="16" Padding="16" HasShadow="False">
+                <StackLayout Spacing="8">
+                    <Label Text="{Binding Summary}" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                    <Grid ColumnDefinitions="*,*,*">
+                        <StackLayout>
+                            <Label Text="Promedio" TextColor="White" FontSize="12" />
+                            <Label Text="{Binding Average}" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="1">
+                            <Label Text="Máxima" TextColor="White" FontSize="12" />
+                            <Label Text="{Binding Maximum}" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="2">
+                            <Label Text="Mínima" TextColor="White" FontSize="12" />
+                            <Label Text="{Binding Minimum}" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+        </StackLayout>
+
+        <!-- Lista de consultas -->
+        <RefreshView Grid.Row="1" IsRefreshing="{Binding IsBusy}" Command="{Binding LoadCommand}">
+            <CollectionView ItemsSource="{Binding Items}" SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="32" VerticalOptions="Center">
+                        <Label Text="🕘" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="Todavía no hay consultas. Consulta el clima de una ciudad y aparecerá aquí."
+                               Style="{StaticResource BodyLabel}" HorizontalTextAlignment="Center" />
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:HistoryItem">
+                        <Frame Style="{StaticResource Card}" Margin="16,6">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Label Text="{Binding Icon}" FontSize="32" VerticalOptions="Center" />
+                                <StackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding CityName}" Style="{StaticResource TitleLabel}" FontSize="17" />
+                                    <Label Text="{Binding Description}" Style="{StaticResource BodyLabel}" />
+                                    <Label Text="{Binding Details}" Style="{StaticResource HintLabel}" />
+                                </StackLayout>
+                                <StackLayout Grid.Column="2" Spacing="2" HorizontalOptions="End">
+                                    <Label Text="{Binding TemperatureText}" Style="{StaticResource TitleLabel}"
+                                           HorizontalTextAlignment="End" />
+                                    <Label Text="{Binding QueriedAt, StringFormat='{0:dd/MM/yyyy}'}" Style="{StaticResource HintLabel}"
+                                           HorizontalTextAlignment="End" />
+                                    <Label Text="{Binding QueriedAt, StringFormat='{0:HH:mm}'}" Style="{StaticResource HintLabel}"
+                                           HorizontalTextAlignment="End" />
+                                </StackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

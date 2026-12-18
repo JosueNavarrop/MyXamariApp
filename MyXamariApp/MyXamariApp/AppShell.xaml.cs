@@ -9,8 +9,9 @@ namespace MyXamariApp
         {
             InitializeComponent();
 
-            // Página que se abre encima de la pestaña Ciudades (no tiene pestaña propia)
+            // Páginas que se abren encima de una pestaña (no tienen pestaña propia)
             Routing.RegisterRoute(nameof(CityEditPage), typeof(CityEditPage));
+            Routing.RegisterRoute(nameof(HistoryPage), typeof(HistoryPage));
         }
     }
 }

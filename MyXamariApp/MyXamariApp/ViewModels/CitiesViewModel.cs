@@ -56,7 +56,7 @@ namespace MyXamariApp.ViewModels
                 return;
 
             bool confirm = await Shell.Current.DisplayAlert(
-                "Borrar ciudad", $"¿Seguro que quieres borrar {city.Name}?", "Borrar", "Cancelar");
+                "Borrar ciudad", $"¿Seguro que quieres borrar {city.Name}? También se borrará su historial de consultas.", "Borrar", "Cancelar");
             if (!confirm)
                 return;
 

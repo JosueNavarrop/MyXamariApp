@@ -7,6 +7,10 @@
              x:DataType="vm:WeatherViewModel"
              Title="{Binding Title}">
 
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Historial" Command="{Binding HistoryCommand}" />
+    </ContentPage.ToolbarItems>
+
     <ScrollView>
         <StackLayout Padding="16" Spacing="0">
 
@@ -22,6 +26,12 @@
                     <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
                                        Color="{StaticResource Primary}" />
                 </StackLayout>
+            </Frame>
+
+            <!-- Aviso de modo sin Internet (datos tomados de la tabla Consultas) -->
+            <Frame BackgroundColor="#FFF3E0" BorderColor="{StaticResource Accent}" CornerRadius="12" Padding="12"
+                   HasShadow="False" Margin="0,0,0,12" IsVisible="{Binding IsOffline}">
+                <Label Text="{Binding OfflineMessage}" TextColor="#E65100" FontSize="14" />
             </Frame>
 
             <!-- Clima actual -->
